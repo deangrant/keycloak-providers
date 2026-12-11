@@ -58,10 +58,9 @@ class MagicLinkActionTokenHandlerNullClientTest {
 
     try (MockedStatic<ErrorPage> errorPage = mockStatic(ErrorPage.class)) {
       errorPage
-          .when(
-              () ->
-                  ErrorPage.error(
-                      session, authSession, Response.Status.BAD_REQUEST, Messages.INVALID_REQUEST))
+          .when(() ->
+              ErrorPage.error(
+                  session, authSession, Response.Status.BAD_REQUEST, Messages.INVALID_REQUEST))
           .thenReturn(errorResponse);
 
       Response response = handler.handleToken(token, tokenContext);

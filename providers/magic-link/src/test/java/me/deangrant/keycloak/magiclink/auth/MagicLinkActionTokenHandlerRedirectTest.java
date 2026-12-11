@@ -88,18 +88,13 @@ class MagicLinkActionTokenHandlerRedirectTest {
           .when(() -> MagicLinkSupport.resolveClient(session, realm, authSession, "account"))
           .thenReturn(client);
       redirects
-          .when(
-              () ->
-                  RedirectUtils.verifyRedirectUri(session, "https://evil.example/callback", client))
+          .when(() ->
+              RedirectUtils.verifyRedirectUri(session, "https://evil.example/callback", client))
           .thenReturn(null);
       errorPage
-          .when(
-              () ->
-                  ErrorPage.error(
-                      session,
-                      authSession,
-                      Response.Status.BAD_REQUEST,
-                      Messages.INVALID_REDIRECT_URI))
+          .when(() ->
+              ErrorPage.error(
+                  session, authSession, Response.Status.BAD_REQUEST, Messages.INVALID_REDIRECT_URI))
           .thenReturn(errorResponse);
 
       Response response = handler.handleToken(token, tokenContext);
@@ -136,19 +131,17 @@ class MagicLinkActionTokenHandlerRedirectTest {
           .when(() -> MagicLinkSupport.resolveClient(session, realm, authSession, "account"))
           .thenReturn(client);
       redirects
-          .when(
-              () ->
-                  RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
+          .when(() ->
+              RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
           .thenReturn("https://app.example/callback");
       authManager
           .when(
               () -> AuthenticationManager.nextRequiredAction(session, authSession, request, event))
           .thenReturn(null);
       authManager
-          .when(
-              () ->
-                  AuthenticationManager.redirectToRequiredActions(
-                      session, realm, authSession, null, null))
+          .when(() ->
+              AuthenticationManager.redirectToRequiredActions(
+                  session, realm, authSession, null, null))
           .thenReturn(successResponse);
 
       Response response = handler.handleToken(token, tokenContext);
@@ -185,19 +178,17 @@ class MagicLinkActionTokenHandlerRedirectTest {
           .when(() -> MagicLinkSupport.resolveClient(session, realm, authSession, "account"))
           .thenReturn(client);
       redirects
-          .when(
-              () ->
-                  RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
+          .when(() ->
+              RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
           .thenReturn("https://app.example/callback");
       authManager
           .when(
               () -> AuthenticationManager.nextRequiredAction(session, authSession, request, event))
           .thenReturn(null);
       authManager
-          .when(
-              () ->
-                  AuthenticationManager.redirectToRequiredActions(
-                      session, realm, authSession, null, null))
+          .when(() ->
+              AuthenticationManager.redirectToRequiredActions(
+                  session, realm, authSession, null, null))
           .thenReturn(successResponse);
 
       assertSame(successResponse, handler.handleToken(token, tokenContext));
@@ -219,19 +210,17 @@ class MagicLinkActionTokenHandlerRedirectTest {
           .when(() -> MagicLinkSupport.resolveClient(session, realm, authSession, "account"))
           .thenReturn(client);
       redirects
-          .when(
-              () ->
-                  RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
+          .when(() ->
+              RedirectUtils.verifyRedirectUri(session, "https://app.example/callback", client))
           .thenReturn("https://app.example/callback");
       authManager
           .when(
               () -> AuthenticationManager.nextRequiredAction(session, authSession, request, event))
           .thenReturn(null);
       authManager
-          .when(
-              () ->
-                  AuthenticationManager.redirectToRequiredActions(
-                      session, realm, authSession, null, null))
+          .when(() ->
+              AuthenticationManager.redirectToRequiredActions(
+                  session, realm, authSession, null, null))
           .thenReturn(successResponse);
 
       assertSame(successResponse, handler.handleToken(token, tokenContext));
