@@ -184,22 +184,20 @@ class LastLoginTimestampListenerEventTest {
 
     for (Long timestamp : timestamps) {
       Thread thread =
-          new Thread(
-              () -> {
-                try {
-                  Fixture fixture =
-                      Fixture.createWithoutFactoryStub(
-                          concurrencyPool, sharedFactory, sharedAttribute);
-                  fixture.listener.onEvent(loginEvent(timestamp));
-                  ready.countDown();
-                  start.await(5, TimeUnit.SECONDS);
-                  fixture.commitDeferred();
-                } catch (Exception e) {
-                  throw new RuntimeException(e);
-                } finally {
-                  done.countDown();
-                }
-              });
+          new Thread(() -> {
+            try {
+              Fixture fixture =
+                  Fixture.createWithoutFactoryStub(concurrencyPool, sharedFactory, sharedAttribute);
+              fixture.listener.onEvent(loginEvent(timestamp));
+              ready.countDown();
+              start.await(5, TimeUnit.SECONDS);
+              fixture.commitDeferred();
+            } catch (Exception e) {
+              throw new RuntimeException(e);
+            } finally {
+              done.countDown();
+            }
+          });
       threads.add(thread);
       thread.start();
     }
@@ -243,30 +241,29 @@ class LastLoginTimestampListenerEventTest {
   private static void stubSharedFactory(
       KeycloakSessionFactory sessionFactory, AtomicReference<String> attribute) {
     when(sessionFactory.create())
-        .thenAnswer(
-            invocation -> {
-              KeycloakSession workSession = mock(KeycloakSession.class);
-              KeycloakTransactionManager workTx = mock(KeycloakTransactionManager.class);
-              RealmProvider realms = mock(RealmProvider.class);
-              UserProvider users = mock(UserProvider.class);
-              RealmModel realm = mock(RealmModel.class);
-              UserModel user = mock(UserModel.class);
+        .thenAnswer(invocation -> {
+          KeycloakSession workSession = mock(KeycloakSession.class);
+          KeycloakTransactionManager workTx = mock(KeycloakTransactionManager.class);
+          RealmProvider realms = mock(RealmProvider.class);
+          UserProvider users = mock(UserProvider.class);
+          RealmModel realm = mock(RealmModel.class);
+          UserModel user = mock(UserModel.class);
 
-              when(workSession.getTransactionManager()).thenReturn(workTx);
-              when(workSession.realms()).thenReturn(realms);
-              when(workSession.users()).thenReturn(users);
-              when(realms.getRealm(REALM_ID)).thenReturn(realm);
-              when(users.getUserById(realm, USER_ID)).thenReturn(user);
-              when(user.getFirstAttribute(ATTRIBUTE)).thenAnswer(i -> attribute.get());
-              doAnswer(
-                      i -> {
-                        attribute.set(i.getArgument(1));
-                        return null;
-                      })
-                  .when(user)
-                  .setSingleAttribute(eq(ATTRIBUTE), anyString());
-              return workSession;
-            });
+          when(workSession.getTransactionManager()).thenReturn(workTx);
+          when(workSession.realms()).thenReturn(realms);
+          when(workSession.users()).thenReturn(users);
+          when(realms.getRealm(REALM_ID)).thenReturn(realm);
+          when(users.getUserById(realm, USER_ID)).thenReturn(user);
+          when(user.getFirstAttribute(ATTRIBUTE)).thenAnswer(i -> attribute.get());
+          doAnswer(
+                  i -> {
+                    attribute.set(i.getArgument(1));
+                    return null;
+                  })
+              .when(user)
+              .setSingleAttribute(eq(ATTRIBUTE), anyString());
+          return workSession;
+        });
   }
 
   private static final class Fixture {

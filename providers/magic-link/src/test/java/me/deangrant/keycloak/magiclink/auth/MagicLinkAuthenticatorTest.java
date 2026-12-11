@@ -253,10 +253,9 @@ class MagicLinkAuthenticatorTest {
     try (MockedStatic<MagicLinkSupport> support =
         mockStatic(MagicLinkSupport.class, CALLS_REAL_METHODS)) {
       support
-          .when(
-              () ->
-                  MagicLinkSupport.createMagicLinkToken(
-                      any(), any(), any(OptionalInt.class), anyBoolean(), any()))
+          .when(() ->
+              MagicLinkSupport.createMagicLinkToken(
+                  any(), any(), any(OptionalInt.class), anyBoolean(), any()))
           .thenReturn(token);
       support
           .when(() -> MagicLinkSupport.linkFromActionToken(any(), any(), any()))
@@ -305,10 +304,9 @@ class MagicLinkAuthenticatorTest {
     try (MockedStatic<MagicLinkSupport> support =
         mockStatic(MagicLinkSupport.class, CALLS_REAL_METHODS)) {
       support
-          .when(
-              () ->
-                  MagicLinkSupport.createMagicLinkToken(
-                      any(), any(), any(OptionalInt.class), anyBoolean(), any()))
+          .when(() ->
+              MagicLinkSupport.createMagicLinkToken(
+                  any(), any(), any(OptionalInt.class), anyBoolean(), any()))
           .thenReturn(token);
       support
           .when(() -> MagicLinkSupport.linkFromActionToken(any(), any(), any()))
@@ -356,10 +354,9 @@ class MagicLinkAuthenticatorTest {
     try (MockedStatic<MagicLinkSupport> support =
         mockStatic(MagicLinkSupport.class, CALLS_REAL_METHODS)) {
       support
-          .when(
-              () ->
-                  MagicLinkSupport.createMagicLinkToken(
-                      any(), any(), any(OptionalInt.class), anyBoolean(), any()))
+          .when(() ->
+              MagicLinkSupport.createMagicLinkToken(
+                  any(), any(), any(OptionalInt.class), anyBoolean(), any()))
           .thenReturn(token);
       support
           .when(() -> MagicLinkSupport.linkFromActionToken(any(), any(), any()))
@@ -369,14 +366,9 @@ class MagicLinkAuthenticatorTest {
           new MagicLinkAuthenticator((s, config) -> new DefaultAllowProvider());
       authenticator.action(context);
 
-      support.verify(
-          () ->
-              MagicLinkSupport.createMagicLinkToken(
-                  eq(existingUser),
-                  eq("account"),
-                  any(OptionalInt.class),
-                  eq(true),
-                  eq(authSession)));
+      support.verify(() ->
+          MagicLinkSupport.createMagicLinkToken(
+              eq(existingUser), eq("account"), any(OptionalInt.class), eq(true), eq(authSession)));
     }
   }
 
